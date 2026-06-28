@@ -1,0 +1,577 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Work Opportunity — Work From Anywhere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #080D1C;
+      --card:    #0E1428;
+      --border:  #1E2640;
+      --indigo:  #5B4FE8;
+      --indigo2: #7B6FF0;
+      --lavender:#C4BFFF;
+      --white:   #F0EEFF;
+      --muted:   #7B82A0;
+      --green:   #22C55E;
+      --mono:    'JetBrains Mono', monospace;
+      --sans:    'Plus Jakarta Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ─────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    /* ── GLOW BLOBS ────────────────────────────────── */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-1 {
+      width: 600px; height: 600px;
+      background: rgba(91,79,232,.18);
+      top: -200px; left: -150px;
+    }
+    .blob-2 {
+      width: 500px; height: 500px;
+      background: rgba(34,197,94,.10);
+      bottom: 0; right: -100px;
+    }
+
+    /* ── LAYOUT ────────────────────────────────────── */
+    main { position: relative; z-index: 1; }
+
+    /* ── NAV ───────────────────────────────────────── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 40px;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,13,28,.75);
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: .08em;
+      color: var(--lavender);
+    }
+    .nav-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--green);
+      background: rgba(34,197,94,.12);
+      border: 1px solid rgba(34,197,94,.25);
+      padding: 5px 12px;
+      border-radius: 20px;
+      letter-spacing: .06em;
+    }
+    .nav-badge::before {
+      content: '●  ';
+      animation: blink 1.6s infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: .3; }
+    }
+
+    /* ── HERO ──────────────────────────────────────── */
+    .hero {
+      padding: 100px 40px 80px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .14em;
+      color: var(--indigo2);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 72px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -.025em;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--indigo2) 0%, var(--lavender) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 44px;
+    }
+
+    /* ── SALARY TICKER ─────────────────────────────── */
+    .salary-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+    .salary-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .08em;
+    }
+    .salary-number {
+      font-family: var(--mono);
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--green);
+      letter-spacing: -.02em;
+    }
+    .salary-period {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── CTA ───────────────────────────────────────── */
+    .cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--indigo);
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 18px 42px;
+      border-radius: 14px;
+      text-decoration: none;
+      letter-spacing: .01em;
+      transition: transform .2s, box-shadow .2s, background .2s;
+      box-shadow: 0 0 40px rgba(91,79,232,.35);
+    }
+    .cta-btn:hover {
+      background: var(--indigo2);
+      transform: translateY(-2px);
+      box-shadow: 0 0 60px rgba(91,79,232,.55);
+    }
+    .cta-btn svg { flex-shrink: 0; }
+    .cta-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── GLOBE DOTS VISUAL ─────────────────────────── */
+    .globe-section {
+      padding: 60px 40px 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .globe-wrap {
+      position: relative;
+      width: 320px;
+      height: 160px;
+    }
+    .dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--indigo2);
+    }
+    .dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: var(--indigo2);
+      opacity: .3;
+      animation: ping 2s infinite;
+    }
+    @keyframes ping {
+      0%   { transform: scale(1); opacity: .4; }
+      100% { transform: scale(3); opacity: 0; }
+    }
+    .dot:nth-child(2)::after { animation-delay: .4s; }
+    .dot:nth-child(3)::after { animation-delay: .8s; }
+    .dot:nth-child(4)::after { animation-delay: 1.2s; }
+    .dot:nth-child(5)::after { animation-delay: 1.6s; }
+    .dot:nth-child(6)::after { animation-delay: .2s; }
+    .dot:nth-child(7)::after { animation-delay: .9s; }
+
+    .connector {
+      position: absolute;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(91,79,232,.35), transparent);
+      transform-origin: left center;
+    }
+    .globe-label {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ── FEATURES GRID ─────────────────────────────── */
+    .features {
+      padding: 60px 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .features-title {
+      text-align: center;
+      font-size: 13px;
+      font-family: var(--mono);
+      color: var(--muted);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover {
+      border-color: rgba(91,79,232,.45);
+      transform: translateY(-3px);
+    }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      background: rgba(91,79,232,.15);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      font-size: 20px;
+    }
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+    .card p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* ── REQUIREMENTS ──────────────────────────────── */
+    .requirements {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 20px 40px 80px;
+    }
+    .req-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .req-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .req-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.55;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .req-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(34,197,94,.15);
+      border: 1px solid rgba(34,197,94,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .req-check svg { width: 11px; height: 11px; }
+
+    /* ── BOTTOM CTA ────────────────────────────────── */
+    .bottom-cta {
+      padding: 80px 40px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .bottom-cta h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .bottom-cta p {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    /* ── FOOTER ────────────────────────────────────── */
+    footer {
+      padding: 28px 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer p {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── RESPONSIVE ────────────────────────────────── */
+    @media (max-width: 600px) {
+      nav { padding: 18px 20px; }
+      .hero { padding: 70px 20px 60px; }
+      .hero-sub { font-size: 16px; }
+      .features { padding: 40px 20px; }
+      .requirements { padding: 20px 20px 60px; }
+      .bottom-cta { padding: 60px 20px; }
+      footer { padding: 20px; flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot::after { animation: none; }
+      .nav-badge::before { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <main>
+
+    <!-- AFFILIATE DISCLAIMER BANNER -->
+    <div style="background: rgba(91,79,232,.12); border-bottom: 1px solid rgba(91,79,232,.2); padding: 12px 40px; font-size: 12px; color: var(--muted); text-align: center; font-family: var(--mono); letter-spacing: .04em;">
+      ⓘ AFFILIATE DISCLOSURE: This is a promotional page. I am not affiliated with or employed by the company. I earn a commission if you apply through my link. <a href="#" style="color: var(--indigo2); text-decoration: none; border-bottom: 1px solid rgba(91,79,232,.4);">Learn more</a>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+      <span class="nav-logo">RemoteWork.io</span>
+      <span class="nav-badge">US Only</span>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="hero-eyebrow">🇺🇸 US Residents Only · 100% Remote</span>
+      <h1>Work from <em>anywhere</em><br>in the world</h1>
+      <p class="hero-sub">
+        Join thousands of professionals who ditched the commute, set their own hours, and built a career that actually fits their life. <strong style="color: var(--lavender);">US-based accounts only.</strong>
+      </p>
+
+      <div class="salary-row">
+        <span class="salary-label">EARNING POTENTIAL</span>
+        <span class="salary-number">$500–$5,000</span>
+        <span class="salary-period">/ month</span>
+      </div>
+
+      <div class="cta-wrap">
+        <a href="https://nx2bs.com/c?o=45&a=26132" class="cta-btn" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          View Open Positions
+        </a>
+        <span class="cta-note">No experience required · Apply in under 3 minutes</span>
+      </div>
+    </section>
+
+    <!-- GLOBE DOTS -->
+    <section class="globe-section" aria-hidden="true">
+      <div class="globe-wrap">
+        <!-- dots at approximate world city positions scaled to 320×160 box -->
+        <div class="dot" style="left:52px;top:52px;"></div>   <!-- New York -->
+        <div class="dot" style="left:78px;top:38px;"></div>   <!-- London -->
+        <div class="dot" style="left:168px;top:30px;"></div>  <!-- Dubai -->
+        <div class="dot" style="left:224px;top:60px;"></div>  <!-- Tokyo -->
+        <div class="dot" style="left:196px;top:90px;"></div>  <!-- Singapore -->
+        <div class="dot" style="left:100px;top:106px;"></div> <!-- Lagos -->
+        <div class="dot" style="left:28px;top:95px;"></div>   <!-- São Paulo -->
+
+        <!-- Connector lines between some dots -->
+        <div class="connector" style="left:56px;top:56px;width:28px;transform:rotate(-25deg);"></div>
+        <div class="connector" style="left:82px;top:42px;width:90px;transform:rotate(8deg);"></div>
+        <div class="connector" style="left:172px;top:34px;width:56px;transform:rotate(25deg);"></div>
+        <div class="connector" style="left:200px;top:63px;width:30px;transform:rotate(45deg);"></div>
+
+        <!-- City labels -->
+        <span class="globe-label" style="left:60px;top:60px;">New York</span>
+        <span class="globe-label" style="left:86px;top:27px;">London</span>
+        <span class="globe-label" style="left:175px;top:20px;">Dubai</span>
+        <span class="globe-label" style="left:232px;top:50px;">Tokyo</span>
+        <span class="globe-label" style="left:204px;top:98px;">Singapore</span>
+        <span class="globe-label" style="left:108px;top:113px;">Lagos</span>
+        <span class="globe-label" style="left:3px;top:103px;">São Paulo</span>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+      <p class="features-title">Why people choose remote</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">🕐</div>
+          <h3>Set Your Own Hours</h3>
+          <p>Work when you're most productive — morning, afternoon, or night. Your schedule, your rules.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌍</div>
+          <h3>Work From Anywhere</h3>
+          <p>Your home, a café in Bali, or a co-working space in Lagos. All you need is a stable internet connection.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💳</div>
+          <h3>Weekly Payouts</h3>
+          <p>Get paid every week directly to your preferred method — PayPal, bank transfer, or crypto.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📈</div>
+          <h3>Uncapped Earnings</h3>
+          <p>No ceiling on what you can make. The more you put in, the more you take home. Performance = pay.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤝</div>
+          <h3>Full Support Team</h3>
+          <p>Onboarding guides, live chat support, and a community of remote workers to help you hit the ground running.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3>Legitimate & Vetted</h3>
+          <p>Every opportunity is verified. No shady tasks, no hidden fees, no surprises — just real work, real pay.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REQUIREMENTS -->
+    <section class="requirements">
+      <h2 class="req-title">What you'll need</h2>
+      <ul class="req-list">
+        <li>
+          <span class="req-check">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#22C55E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <strong>US-based residence required</strong> — Must be a legal resident of the United States to qualify
+        </li>
+        <li>
+          <span class="req-check">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#22C55E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          A smartphone, laptop, or desktop computer with internet access
+        </li>
+        <li>
+          <span class="req-check">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#22C55E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Basic English reading and writing skills
+        </li>
+        <li>
+          <span class="req-check">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#22C55E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          At least 1–2 hours per day to dedicate to tasks
+        </li>
+        <li>
+          <span class="req-check">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#22C55E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          No prior experience or specific qualifications needed — training is provided
+        </li>
+      </ul>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="bottom-cta">
+      <h2>Ready to start earning?</h2>
+      <p>Hundreds of spots are open right now. Don't wait — positions fill fast.</p>
+      <div class="cta-wrap">
+        <a href="https://nx2bs.com/c?o=45&a=26132" class="cta-btn" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          Apply for Free — Takes 3 Minutes
+        </a>
+        <span class="cta-note">Free to join · No credit card · Start today</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 RemoteWork.io — All rights reserved</p>
+    <p style="font-size: 11px; line-height: 1.4;">
+      <strong>Affiliate Disclosure:</strong> I earn a commission when you apply through my link. I am not employed by, affiliated with, or endorsed by the actual company offering these positions. This is a promotional page. Results may vary. Earnings are not guaranteed. See official site for complete terms.
+    </p>
+  </footer>
+
+</body>
+</html>
